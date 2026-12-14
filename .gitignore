@@ -1,0 +1,18 @@
+# IDE
+.idea/
+*.iml
+out/
+
+# 后端构建产物
+backend/target/
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+
+# 备份、截图等非源码目录
+_原始备份/
+.screenshots/
+
+# 日志
+*.log

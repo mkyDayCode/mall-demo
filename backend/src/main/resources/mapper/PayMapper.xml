@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mky.scsx.mapper.PayMapper">
+    <!--映射到哪个类上-->
+    <resultMap id="payMap" type="pay">
+        <id column="pay_id" property="payId"/>
+        <result column="out_trade_no" property="outTradeNo"/>
+        <result column="trade_no" property="tradeNo"/>
+        <result column="product_name" property="productName"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="username" property="username"/>
+        <result column="pay_state" property="payState"/>
+    </resultMap>
+    <!--    定义无效支付查询方法-->
+    <select id="invalidList" resultMap="payMap">
+        SELECT
+        p.*
+        FROM
+        `pay` p
+        WHERE
+        p.pay_state=1
+        <if test="param != null and param!=''">
+            AND (p.username like concat('%',#{param},'%') OR p.product_name LIKE CONCAT('%', #{param}, '%'))
+        </if>
+    </select>
+</mapper>

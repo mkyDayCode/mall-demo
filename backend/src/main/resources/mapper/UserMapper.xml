@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mky.scsx.mapper.UserMapper">
+    <resultMap id="userMap" type="User">
+        <id property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="userPhone" column="user_phone"/>
+        <result property="userGender" column="user_gender"/>
+        <result property="userAge" column="user_age"/>
+        <result property="userEmail" column="user_email"/>
+        <result property="userImage" column="user_image"/>
+        <result property="userState" column="user_state"/>
+        <association property="role" javaType="Role">
+            <id property="roleId" column="role_id"/>
+            <result property="roleName" column="role_name"/>
+        </association>
+    </resultMap>
+
+    <select id="findUserByUsername" resultMap="userMap">
+        select
+            u.*,
+            r.*
+        from user u left join kust_mall_allmembers.user_role_rel urr on u.user_id = urr.user_id left join kust_mall_allmembers.role r on urr.role_id = r.role_id
+        where u.username = #{username}
+        and u.user_state = 0
+    </select>
+    <select id="findUsers" resultMap="userMap">
+        select
+            u.*,
+            r.*
+        from user u left join kust_mall_allmembers.user_role_rel urr on u.user_id = urr.user_id left join kust_mall_allmembers.role r on urr.role_id = r.role_id
+        where
+            u.user_state = 0
+            and r.role_id != 1
+            <if test="param != null and param != ''">
+                and u.username like concat('%',#{param},'%')
+            </if>
+    </select>
+<!--    黑名单-->
+    <select id="blackList" resultMap="userMap">
+        select
+            u.*,
+            r.*
+        from user u left join kust_mall_allmembers.user_role_rel urr on u.user_id = urr.user_id left join kust_mall_allmembers.role r on urr.role_id = r.role_id
+        where
+            u.user_state = 1
+            and r.role_id != 1
+            <if test="param != null and param != ''">
+                and u.username like concat('%',#{param},'%')
+           </if>
+    </select>
+</mapper>

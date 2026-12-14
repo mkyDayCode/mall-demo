@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mky.scsx.mapper.CommentMapper">
+
+    <resultMap id="commentMap" type="com.mky.scsx.pojo.Comment">
+        <id property="commentId" column="comment_id"/>
+        <result property="commentUsername" column="comment_username"/>
+        <result property="commentMsg" column="comment_msg"/>
+        <result property="ratingScore" column="rating_score"/>
+        <result property="createTime" column="create_time"/>
+        <result property="commentState" column="comment_state"/>
+    </resultMap>
+    <select id="findComments" resultMap="commentMap">
+        select
+            c.*
+        from comment c
+        where c.comment_state = 0
+        <if test="param != null and param != ''">
+            and c.comment_msg like concat('%',#{param},'%')
+        </if>
+    </select>
+    <select id="blackCommentList" resultType="com.mky.scsx.pojo.Comment">
+        select
+            c.*
+        from comment c
+        where c.comment_state = 1
+        <if test="param != null and param != ''">
+            and c.comment_msg like concat('%',#{param},'%')
+        </if>
+    </select>
+</mapper>

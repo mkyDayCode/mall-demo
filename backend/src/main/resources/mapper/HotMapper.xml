@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mky.scsx.mapper.HotMapper">
+    <resultMap id="hotMap" type="com.mky.scsx.pojo.Hot">
+        <id property="hotId" column="hot_id"/>
+        <result property="hotName" column="hot_name"/>
+        <result property="hotImageName" column="hot_image_name"/>
+        <result property="hotDescription" column="hot_description"/>
+        <result property="hotPrice" column="hot_price"/>
+    </resultMap>
+    <select id="findHots" resultMap="hotMap">
+        select
+            h.*
+        from hot h
+        <if test="param != null and param != ''">
+            where h.hot_name like concat('%',#{param},'%')
+            or h.hot_description like concat('%',#{param},'%')
+        </if>
+    </select>
+</mapper>
